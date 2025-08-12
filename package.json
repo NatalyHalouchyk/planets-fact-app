@@ -29,9 +29,9 @@
       "plugin:vue/vue3-essential",
       "eslint:recommended"
     ],
-    "parserOptions": {
-      "parser": "@babel/eslint-parser"
-    },
+    "languageOptions": {
+			"parser": "@babel/eslint-parser"
+		},
     "rules": {}
   },
   "browserslist": [
