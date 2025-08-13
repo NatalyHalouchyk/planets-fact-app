@@ -10,6 +10,7 @@
             </ul>
         </nav>
     </header>
+    <hr>
 </template>
 
 <script>
@@ -24,6 +25,7 @@ export default {
 
 <style scoped>
     header {
+        height: 6rem;
         width: 100%;
         display: flex;
         flex-wrap: nowrap;
@@ -38,12 +40,15 @@ export default {
     }
 
     header nav {
+        height: 100%;
         width: 90%;
         display: flex;
         justify-content: space-between;
+        align-items: center;
     }
 
     header ul {
+        height: 100%;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -83,6 +88,13 @@ export default {
     li a.router-link-active {
         color: #fff;
         border-top: solid 4px #fff;
+    }
+
+    hr {
+        height: 1px;
+        margin: 0;
+        border: none;
+        border-top: solid 1px #838391;
     }
 
    
