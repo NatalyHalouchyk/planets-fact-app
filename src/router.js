@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
-import App from './App.vue';
+import MainView from './components/MainView.vue';
 import PlanetDetail from './components/PlanetDetail.vue';
 
 const router = createRouter({
@@ -8,7 +8,7 @@ const router = createRouter({
     routes: [
         { 
             path: '/', 
-            component: App, 
+            component: MainView, 
             children: [
                 { path: ':planet', component: PlanetDetail }
             ]
