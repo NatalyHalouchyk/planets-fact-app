@@ -14,7 +14,9 @@ export default {
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=League+Spartan:wght@100..900&display=swap');
-
+*{ 
+    box-sizing: border-box;
+}
 html {
     font-family: "Antonio", sans-serif;
     color: #FFF;

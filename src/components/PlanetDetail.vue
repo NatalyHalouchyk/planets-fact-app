@@ -16,8 +16,10 @@
             </div>
         </section>
         <section class="facts">
-            <ul>
-                
+            <ul class="facts-list">
+                <li v-for="fact in planet.facts" :key="fact.name">
+                    <base-card :name="fact.name" :value="fact.value"></base-card>
+                </li>
             </ul>
         </section>
     </div>
@@ -25,7 +27,11 @@
 
 <script>
 import data from '../assets/data.json';
+import BaseCard from './BaseCard.vue';
 export default {
+    components: {
+        BaseCard
+    },
     props: ['planetId'],
     data() {
         return {
@@ -62,5 +68,14 @@ export default {
 #grid {
     width: 70%;
     display: grid;
+}
+ul {
+    list-style: none;
+}
+
+.facts-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 </style>
