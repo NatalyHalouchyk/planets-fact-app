@@ -5,7 +5,7 @@
                 <router-link to="/">THE PLANETS</router-link></h1>
             <ul>
                 <li v-for="planet in planetsList" :key="planet">
-                    <router-link :to="{ params: { planet: planet } }">{{ planet.toUpperCase() }}</router-link>
+                    <router-link :to="{ params: { planetId: planet } }">{{ planet.toUpperCase() }}</router-link>
                 </li>
             </ul>
         </nav>

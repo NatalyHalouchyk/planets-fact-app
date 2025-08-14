@@ -9,11 +9,12 @@ const router = createRouter({
         { 
             path: '/', 
             component: MainView, 
+            redirect: '/earth',
             children: [
-                { path: ':planet', component: PlanetDetail }
+                { path: ':planetId', component: PlanetDetail, props: true }
             ]
         },
-        { path: '/:notFound(.*)', redirect: '/'}
+        { path: '/:notFound(.*)', redirect: '/earth'}
     ]
 });
 
