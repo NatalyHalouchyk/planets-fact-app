@@ -5,8 +5,10 @@
                 <img :src="planetImageUrl"/>
                 <div>
                     <h1>{{ planetName }}</h1>
-                    <p>{{ planet[selectedTab].content }}</p>
-                    <p>Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a></p>
+                    <div class="text-description">
+                        <p>{{ planet[selectedTab].content }}</p>
+                        <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a></p>
+                    </div>         
                     <ul class="tabs">
                         <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
                             <base-button
@@ -18,8 +20,9 @@
                                 @on-click="selectTab">
                             </base-button>
                         </li>
-                    </ul>
-                </div>
+                    </ul>            
+                </div>                
+                    
             </div>
         </section>
         <section id="facts">
@@ -97,12 +100,36 @@ ul {
     list-style: none;
 }
 
+h1 {
+    font-size: 80px;
+    font-weight: 500;
+    line-height: 103px;
+}
+
+p {
+    font-family: "Spartan", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 25px;
+}
+
+p.link {
+    color: #838391;
+}
+
+a {
+    font-weight: bold;
+    color: #838391;
+}
+
 ul.tabs {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     height: 176px;
+    padding: 0;
 }
+
 
 ul.facts-list {
     display: flex;
@@ -110,7 +137,7 @@ ul.facts-list {
     align-items: center;
 }
 
-.description {
+div.description {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -120,5 +147,9 @@ ul.facts-list {
 .description img {
     height: 450px;
     width: 450px;
+}
+
+div.text-description p {
+    width: 350px;
 }
 </style>
