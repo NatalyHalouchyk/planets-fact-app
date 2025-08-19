@@ -1,8 +1,8 @@
 <template>
     <div id="grid">
-        <section class="overview">
-            <div>
-                <image></image>
+        <section id="planet-overview">
+            <div class="description">
+                <img :src="planetImageUrl"/>
                 <div>
                     <h1>{{ planetName }}</h1>
                     <p>{{ planet[selectedTab].content }}</p>
@@ -22,7 +22,7 @@
                 </div>
             </div>
         </section>
-        <section class="facts">
+        <section id="facts">
             <ul class="facts-list">
                 <li v-for="fact in planet.facts" :key="fact.name">
                     <base-card :name="fact.name" :value="fact.value"></base-card>
@@ -53,9 +53,13 @@ export default {
         planet () {
             return this.planetsData[this.planetId]
         },
+       
         planetName() {
             return this.planet.name;
-        }
+        },
+        planetImageUrl() {
+            return this.planet[this.selectedTab].image;
+        },
     },
     watch: {
         planetId () {
@@ -77,6 +81,7 @@ export default {
         selectTab(tab) {
             this.selectedTab = tab;
         }
+         
     }
 }
 </script>
@@ -103,5 +108,17 @@ ul.facts-list {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.description {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.description img {
+    height: 450px;
+    width: 450px;
 }
 </style>
