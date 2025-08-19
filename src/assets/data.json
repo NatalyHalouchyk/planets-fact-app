@@ -36,7 +36,8 @@
         "name": "temperature",
         "value": "430°c"
       }
-    ]
+    ],
+    "color": "#419EBB"
   },
   "venus": {
     "name": "VENUS",
@@ -75,7 +76,8 @@
         "name": "temperature",
         "value": "471°c"
       }
-    ]
+    ],
+    "color": "#EDA249"
   },
   "earth": {
     "name": "EARTH",
@@ -114,7 +116,8 @@
         "name": "temperature",
         "value": "16°c"
       }
-    ]
+    ],
+    "color": "#6F2ED6"
   },
   "mars": {
     "name": "MARS",
@@ -153,7 +156,8 @@
         "name": "temperature",
         "value": "-28°c"
       }
-    ]
+    ],
+    "color": "#D14C32"
   },
   "jupiter": {
     "name": "JUPITER",
@@ -192,7 +196,8 @@
         "name": "temperature",
         "value": "-108°c"
       }
-    ]
+    ],
+    "color": "#D83A34"
   },
   "saturn": { 
     "name": "SATURN",
@@ -231,7 +236,8 @@
         "name": "temperature",
         "value": "-138°c"
       }
-    ]
+    ],
+    "color": "#CD5120"
   },
   "uranus": {
     "name": "URANUS",
@@ -270,7 +276,8 @@
         "name": "temperature",
         "value": "-195°c"
       }
-    ]
+    ],
+    "color": "#1EC2A4"
   },
   "neptune": {
     "name": "NEPTUNE",
@@ -309,6 +316,7 @@
         "name": "temperature",
         "value": "-201°c"
       }
-    ]
+    ],
+    "color": "#2D68F0"
   }
 }

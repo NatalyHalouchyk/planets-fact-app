@@ -7,9 +7,16 @@
                     <h1>{{ planetName }}</h1>
                     <p>{{ planet[selectedTab].content }}</p>
                     <p>Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a></p>
-                    <ul>
-                        <li v-for="tab in tabs" :key="tab">
-                            <button @click="selectTab" :value="tab">{{ tab }}</button>
+                    <ul class="tabs">
+                        <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
+                            <base-button
+                                :color="planet.color"
+                                :isActive="selectedTab===tab"
+                                :num="idx+1"
+                                :tabCaption="tab"
+                                :tabId="tab"    
+                                @on-click="selectTab">
+                            </base-button>
                         </li>
                     </ul>
                 </div>
@@ -27,9 +34,11 @@
 
 <script>
 import data from '../assets/data.json';
+import BaseButton from './BaseButton.vue';
 import BaseCard from './BaseCard.vue';
 export default {
     components: {
+        BaseButton,
         BaseCard
     },
     props: ['planetId'],
@@ -49,16 +58,24 @@ export default {
         }
     },
     watch: {
-        planetId (newVal) {
-            console.log(newVal)
+        planetId () {
+            this.selectedTab = 'overview';
+            this.focusSelectedTab();
         }
     },
     created() {
         this.planetsData = data;
     },
+    mounted() {
+        this.focusSelectedTab();
+    },
+
     methods: {
-        selectTab(e) {
-            this.selectedTab = e.target.value;
+        focusSelectedTab() {
+            this.$refs[this.selectedTab][0].firstChild.focus();
+        },
+        selectTab(tab) {
+            this.selectedTab = tab;
         }
     }
 }
@@ -66,14 +83,23 @@ export default {
 
 <style scoped>
 #grid {
+    height: 100vh;
     width: 70%;
     display: grid;
+    margin:auto;
 }
 ul {
     list-style: none;
 }
 
-.facts-list {
+ul.tabs {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 176px;
+}
+
+ul.facts-list {
     display: flex;
     justify-content: space-between;
     align-items: center;
