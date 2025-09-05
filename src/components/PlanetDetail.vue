@@ -7,7 +7,7 @@
                     <h1>{{ planetName }}</h1>
                     <div class="text-description">
                         <p>{{ planet[selectedTab].content }}</p>
-                        <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a></p>
+                        <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a> <img class="source-icon" src="../assets/icon-source.svg" alt=""></p>
                     </div>         
                     <ul class="tabs">
                         <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
@@ -151,5 +151,11 @@ div.description {
 
 div.text-description p {
     width: 350px;
+}
+
+img.source-icon {   
+    height: 12px;
+    width: 12px;
+    vertical-align: middle;
 }
 </style>
