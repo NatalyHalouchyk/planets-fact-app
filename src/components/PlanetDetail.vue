@@ -2,7 +2,10 @@
     <div id="grid">
         <section id="planet-overview">
             <div class="description">
-                <img :src="planetImageUrl"/>
+                <div class="images">
+                    <img class="planet-image" :src="planetImageUrl"/>
+                    <img v-if="selectedTab === 'geology'" class="surface-image" :src="surfaceImageUrl"/>
+                </div>                
                 <div>
                     <h1>{{ planetName }}</h1>
                     <div class="text-description">
@@ -63,6 +66,9 @@ export default {
         planetImageUrl() {
             return this.planet[this.selectedTab].image;
         },
+        surfaceImageUrl() {
+            return this.planet[this.selectedTab].image_surface;
+        }
     },
     watch: {
         planetId () {
@@ -144,11 +150,6 @@ div.description {
     height: 100%;
 }
 
-.description img {
-    height: 450px;
-    width: 450px;
-}
-
 div.text-description p {
     width: 350px;
 }
@@ -157,5 +158,20 @@ img.source-icon {
     height: 12px;
     width: 12px;
     vertical-align: middle;
+}
+
+div.images,
+img.planet-image {
+    position: relative;
+}
+
+img.surface-image {
+    position: absolute;
+    top: 65%;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 163px;
+    height: 199px;
 }
 </style>
