@@ -13,6 +13,8 @@ export default {
 
 <style scoped>
 div {
+    display: flex;
+    flex-direction: column;
     border: solid 1px #838391;
     height: 128px;
     padding: 20px 23px;
@@ -37,23 +39,42 @@ h4 {
     margin:0;
 }
 
+@media screen and (max-width: 1199px){
+    h4 {
+        font-size: 8px;
+        line-height: 16px;
+        letter-spacing: 0.73px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    div {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        padding: 11px 24px;
+        width: 327px;
+    }
+
+    h1 {
+        font-size: 20px;
+        letter-spacing: -0.75px;
+    }
+}
+
 @media screen and (min-width: 768px) and (max-width: 1199px){
     div {
         height: 88px;
         width: 164px;
-        padding-top: 16px;
+        padding-top: 17px;
     }
 
     h1 {
         font-size: 24px;
         letter-spacing: -0.9px;
     }
-
-    h4 {
-        font-size: 8px;
-        line-height: 16px;
-        letter-spacing: 0.73px;
-    }
+    
 }
 
 </style>
