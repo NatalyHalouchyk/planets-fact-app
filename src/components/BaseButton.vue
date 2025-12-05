@@ -5,19 +5,30 @@
         :style="cssAttrs"
         @click="onButtonClick"
     >
-        <h3><span>0{{ num }}</span> {{ tabCaption.toUpperCase() }}</h3>
+        <h3><span v-if="screenWidth >= 768">0{{ num }}</span> {{ tabCaption.toUpperCase() }}</h3>
     </button>
 </template>
 
 <script>
 export default {
     props: ['color', 'isActive', 'num', 'tabCaption', 'tabId'],
+    data() {
+        return {
+            screenWidth: null
+        };
+    },
     computed: {
         cssAttrs() {
             return {
                 '--background-color': this.color
             }
         }
+    },
+
+    created() {
+        addEventListener('resize', () => {
+            this.screenWidth = window.innerWidth;
+        });
     },
 
     methods: {
@@ -65,6 +76,26 @@ span {
 
 .active {
     background-color: var(--background-color);
+}
+
+@media screen and (max-width: 767px) {
+    button {
+        background: transparent;
+        border: none;
+        border-bottom: solid 4px transparent;
+        color: #838391;
+        font-size: 9px;
+        letter-spacing: 1.93px;
+        height: 100%;
+        max-width: 80px;
+        padding: 0;
+        text-align: center;
+    }
+
+    .active {
+        background-color: transparent;
+        border-bottom-color: var(--background-color);
+    }
 }
 
 @media screen and (min-width: 768px) and (max-width: 1199px){

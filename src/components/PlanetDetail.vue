@@ -10,19 +10,23 @@
                 <p>{{ planet[selectedTab].content }}</p>
                 <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a> <img class="source-icon" src="../assets/icon-source.svg" alt=""></p>
             </div>
-        </div>        
-        <ul class="tabs">
-            <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
-                <base-button
-                    :color="planet.color"
-                    :isActive="selectedTab===tab"
-                    :num="idx+1"
-                    :tabCaption="tab"
-                    :tabId="tab"    
-                    @on-click="selectTab">
-                </base-button>
-            </li>
-        </ul>                
+        </div> 
+        <div class="tabs">
+            <ul>
+                <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
+                    <base-button
+                        :color="planet.color"
+                        :isActive="selectedTab===tab"
+                        :num="idx+1"
+                        :tabCaption="tab"
+                        :tabId="tab"    
+                        @on-click="selectTab">
+                    </base-button>
+                </li>
+            </ul>
+            <hr v-if="screenWidth < 768">  
+        </div>       
+                     
         <ul class="facts-list">
             <li v-for="fact in planet.facts" :key="fact.name">
                 <base-card :name="fact.name" :value="fact.value"></base-card>
@@ -45,6 +49,7 @@ export default {
     data() {
         return {
             planetsData: null,
+            screenWidth: null,
             selectedTab: 'overview',
             tabs: ['overview', 'structure', 'geology']
         };
@@ -79,6 +84,9 @@ export default {
     },
     created() {
         this.planetsData = data;
+        addEventListener('resize', () => {
+            this.screenWidth = window.innerWidth;
+        });
     },
     mounted() {
         this.focusSelectedTab();
@@ -138,6 +146,14 @@ a {
     color: #838391;
 }
 
+
+hr {
+    height: 1px;
+    margin: 0;
+    border: none;
+    border-top: solid 1px #838391;
+}
+
 .images {
     grid-area: img;
     place-self: center center;
@@ -153,6 +169,14 @@ a {
     place-self: start end;
 }
 
+.tabs ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 176px;
+    padding: 0;
+}
+
 ul.facts-list {
     grid-area: facts;
     display: flex;
@@ -161,15 +185,6 @@ ul.facts-list {
     align-items: center;
     padding: 0;
 }
-
-ul.tabs {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 176px;
-    padding: 0;
-}
-
 
 div.text-description p {
     width: 350px;
@@ -206,11 +221,38 @@ img.surface-image {
 
 @media screen and (max-width: 767px) {
     #grid {
+        width: 100%;
         grid-template-areas: 
             "tabs tabs"
             "img img"
             "desc desc"
             "facts facts";
+    }
+
+    .tabs {
+        height: 52px;
+        width: 100%;
+    }
+
+    .tabs ul{
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        height: 100%;
+        margin: 0;
+    }
+
+    .tabs li {
+        height: 100%;
+    }
+
+    img.planet-image {
+        max-width: var(--max-width-small);
+    }
+
+    .description {
+        text-align: center;
+        place-self: center center;
     }
 
     h1 {
@@ -219,15 +261,6 @@ img.surface-image {
 
     ul.facts-list {
         flex-direction: column;
-    }
-
-    .description {
-        text-align: center;
-        place-self: center center;
-    }
-
-    img.planet-image {
-        max-width: var(--max-width-small);
     }
 }
 
@@ -244,7 +277,7 @@ img.surface-image {
         font-size: 48px;
     }
 
-     img.planet-image {
+    img.planet-image {
         max-width: var(--max-width-medium);
     }
 
