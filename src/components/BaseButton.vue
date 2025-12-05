@@ -67,4 +67,14 @@ span {
     background-color: var(--background-color);
 }
 
+@media screen and (min-width: 768px) and (max-width: 1199px){
+    button {
+        font-size: 9px;
+        height: 40px;
+        letter-spacing: 1.93px;
+        padding-top: 7px;
+        width: 281px;
+    }
+}
+
 </style>

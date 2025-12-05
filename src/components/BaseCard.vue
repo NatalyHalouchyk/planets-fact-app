@@ -37,4 +37,23 @@ h4 {
     margin:0;
 }
 
+@media screen and (min-width: 768px) and (max-width: 1199px){
+    div {
+        height: 88px;
+        width: 164px;
+        padding-top: 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+        letter-spacing: -0.9px;
+    }
+
+    h4 {
+        font-size: 8px;
+        line-height: 16px;
+        letter-spacing: 0.73px;
+    }
+}
+
 </style>

@@ -1,41 +1,35 @@
 <template>
     <div id="grid">
-        <section id="planet-overview">
-            <div class="description">
-                <div class="images">
-                    <img class="planet-image" :src="planetImageUrl"/>
-                    <img v-if="selectedTab === 'geology'" class="surface-image" :src="surfaceImageUrl"/>
-                </div>                
-                <div>
-                    <h1>{{ planetName }}</h1>
-                    <div class="text-description">
-                        <p>{{ planet[selectedTab].content }}</p>
-                        <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a> <img class="source-icon" src="../assets/icon-source.svg" alt=""></p>
-                    </div>         
-                    <ul class="tabs">
-                        <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
-                            <base-button
-                                :color="planet.color"
-                                :isActive="selectedTab===tab"
-                                :num="idx+1"
-                                :tabCaption="tab"
-                                :tabId="tab"    
-                                @on-click="selectTab">
-                            </base-button>
-                        </li>
-                    </ul>            
-                </div>                
-                    
+        <div class="images">
+            <img class="planet-image" :src="planetImageUrl"/>
+            <img v-if="selectedTab === 'geology'" class="surface-image" :src="surfaceImageUrl"/>
+        </div>                
+        <div class="description">
+            <h1>{{ planetName }}</h1>
+            <div class="text-description">
+                <p>{{ planet[selectedTab].content }}</p>
+                <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a> <img class="source-icon" src="../assets/icon-source.svg" alt=""></p>
             </div>
-        </section>
-        <section id="facts">
-            <ul class="facts-list">
-                <li v-for="fact in planet.facts" :key="fact.name">
-                    <base-card :name="fact.name" :value="fact.value"></base-card>
-                </li>
-            </ul>
-        </section>
+        </div>        
+        <ul class="tabs">
+            <li v-for="(tab, idx) in tabs" :key="tab" :ref="tab">
+                <base-button
+                    :color="planet.color"
+                    :isActive="selectedTab===tab"
+                    :num="idx+1"
+                    :tabCaption="tab"
+                    :tabId="tab"    
+                    @on-click="selectTab">
+                </base-button>
+            </li>
+        </ul>                
+        <ul class="facts-list">
+            <li v-for="fact in planet.facts" :key="fact.name">
+                <base-card :name="fact.name" :value="fact.value"></base-card>
+            </li>
+        </ul>
     </div>
+   
 </template>
 
 <script>
@@ -97,11 +91,20 @@ export default {
 
 <style scoped>
 #grid {
-    height: 100vh;
-    width: 70%;
+    height: 90vh;
+    width: 80%;
+    max-width: 1400px;   
+    margin: auto;
+     
     display: grid;
-    margin:auto;
+    grid-column-gap: 20px;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: 
+        "img desc"
+        "img tabs"
+        "facts facts";    
 }
+
 ul {
     list-style: none;
 }
@@ -128,6 +131,30 @@ a {
     color: #838391;
 }
 
+.images {
+    grid-area: img;
+    place-self: center center;
+}
+
+.description {
+    grid-area: desc;
+    place-self: end end;
+}
+
+.tabs {
+    grid-area: tabs;
+    place-self: start end;
+}
+
+ul.facts-list {
+    grid-area: facts;
+    display: flex;
+    flex-shrink: 1;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
 ul.tabs {
     display: flex;
     flex-direction: column;
@@ -136,19 +163,6 @@ ul.tabs {
     padding: 0;
 }
 
-
-ul.facts-list {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-div.description {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 100%;
-}
 
 div.text-description p {
     width: 350px;
@@ -173,5 +187,42 @@ img.surface-image {
     margin: auto;
     width: 163px;
     height: 199px;
+}
+
+@media screen and (max-width: 767px) {
+    #grid {
+        grid-template-areas: 
+            "tabs tabs"
+            "img img"
+            "desc desc"
+            "facts facts";
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px){
+    #grid {
+        width: 90%;
+        grid-template-areas: 
+            "img img"
+            "desc tabs"
+            "facts facts";
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    p {
+        font-size: 11px;
+        line-height: 22px;
+    }
+
+    .description {
+        place-self: center start;
+    }
+
+    .tabs {
+        place-self: center end;
+    }
 }
 </style>
