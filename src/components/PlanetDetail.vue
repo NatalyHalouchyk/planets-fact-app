@@ -1,7 +1,7 @@
 <template>
     <div id="grid">
         <div class="images">
-            <img class="planet-image" :src="planetImageUrl"/>
+            <img class="planet-image" :style="cssAttrs" :src="planetImageUrl" />
             <img v-if="selectedTab === 'geology'" class="surface-image" :src="surfaceImageUrl"/>
         </div>                
         <div class="description">
@@ -50,6 +50,13 @@ export default {
         };
     },
     computed: {
+        cssAttrs() {
+            return {
+                '--max-width-small': this.planet['max_width_small_screen'],
+                '--max-width-medium': this.planet['max_width_medium_screen']
+            };
+        },
+
         planet () {
             return this.planetsData[this.planetId]
         },
@@ -189,6 +196,14 @@ img.surface-image {
     height: 199px;
 }
 
+@media screen and (max-width: 1199px){
+    p {
+        font-size: 11px;
+        line-height: 22px;
+        letter-spacing: 0;
+    }
+}
+
 @media screen and (max-width: 767px) {
     #grid {
         grid-template-areas: 
@@ -198,8 +213,21 @@ img.surface-image {
             "facts facts";
     }
 
+    h1 {
+        font-size: 40px;
+    }
+
     ul.facts-list {
         flex-direction: column;
+    }
+
+    .description {
+        text-align: center;
+        place-self: center center;
+    }
+
+    img.planet-image {
+        max-width: var(--max-width-small);
     }
 }
 
@@ -216,9 +244,8 @@ img.surface-image {
         font-size: 48px;
     }
 
-    p {
-        font-size: 11px;
-        line-height: 22px;
+     img.planet-image {
+        max-width: var(--max-width-medium);
     }
 
     .description {
