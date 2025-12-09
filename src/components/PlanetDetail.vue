@@ -24,7 +24,7 @@
                     </base-button>
                 </li>
             </ul>
-            <hr v-if="screenWidth < 768">  
+            <hr v-if="isSmallScreen">  
         </div>       
                      
         <ul class="facts-list">
@@ -37,6 +37,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import data from '../assets/data.json';
 import BaseButton from './BaseButton.vue';
 import BaseCard from './BaseCard.vue';
@@ -49,12 +50,12 @@ export default {
     data() {
         return {
             planetsData: null,
-            screenWidth: null,
             selectedTab: 'overview',
             tabs: ['overview', 'structure', 'geology']
         };
     },
     computed: {
+        ...mapGetters(['isSmallScreen', 'screenWidth']),
         cssAttrs() {
             return {
                 '--max-width-small': this.planet['max_width_small_screen'],
@@ -84,9 +85,6 @@ export default {
     },
     created() {
         this.planetsData = data;
-        addEventListener('resize', () => {
-            this.screenWidth = window.innerWidth;
-        });
     },
     mounted() {
         this.focusSelectedTab();

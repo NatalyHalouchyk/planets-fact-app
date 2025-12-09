@@ -5,30 +5,21 @@
         :style="cssAttrs"
         @click="onButtonClick"
     >
-        <h3><span v-if="screenWidth >= 768">0{{ num }}</span> {{ tabCaption.toUpperCase() }}</h3>
+        <h3><span v-if="isTabletScreen">0{{ num }}</span> {{ tabCaption.toUpperCase() }}</h3>
     </button>
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 export default {
     props: ['color', 'isActive', 'num', 'tabCaption', 'tabId'],
-    data() {
-        return {
-            screenWidth: null
-        };
-    },
     computed: {
+        ...mapGetters(['isTabletScreen', 'screenWidth']),
         cssAttrs() {
             return {
                 '--background-color': this.color
             }
         }
-    },
-
-    created() {
-        addEventListener('resize', () => {
-            this.screenWidth = window.innerWidth;
-        });
     },
 
     methods: {

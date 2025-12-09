@@ -4,10 +4,21 @@
 </template>
 
 <script>
+import { mapActions } from 'vuex';
 import TheHeader from './components/TheHeader.vue';
 export default {
     components: {
         TheHeader
+    },
+
+    created() {
+        addEventListener('resize', () => {
+            this.updateScreenWidth(window.innerWidth);
+        });
+    },
+
+    methods: {
+        ...mapActions(['updateScreenWidth'])
     }
 }
 </script>
