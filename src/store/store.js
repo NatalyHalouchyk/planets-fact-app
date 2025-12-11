@@ -18,8 +18,8 @@ const store = createStore({
     },
     getters: {
         screenWidth: (state) => state.screenInnerWidth,
-        isSmallScreen: (getters) => getters.screenWidth < 768,
-        isTabletScreen: (getters) => getters.screenWidth >= 768
+        isSmallScreen: (state) => state.screenInnerWidth < 768,
+        isTabletScreen: (state) => state.screenInnerWidth >= 768
     }
 });
 
