@@ -4,6 +4,7 @@
 </template>
 
 <script>
+import data from './assets/data.json';
 import { mapActions } from 'vuex';
 import TheHeader from './components/TheHeader.vue';
 export default {
@@ -15,10 +16,13 @@ export default {
         addEventListener('resize', () => {
             this.updateScreenWidth(window.innerWidth);
         });
+        this.updateScreenWidth(window.innerWidth);
+
+        this.uploadPlanetsData(data);
     },
 
     methods: {
-        ...mapActions(['updateScreenWidth'])
+        ...mapActions(['updateScreenWidth', 'uploadPlanetsData'])
     }
 }
 </script>

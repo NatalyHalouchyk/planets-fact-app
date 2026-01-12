@@ -5,30 +5,28 @@
                 <router-link to="/">THE PLANETS</router-link>
             </h1>
             <div v-if="isSmallScreen" class="menuBtn">
-                <div class="line" v-for="num in 3" :key="num"></div>
+                <div class="menuBtnLine" v-for="num in 3" :key="num"></div>
             </div>
             <ul>
                 <li v-for="planet in planetsList" :key="planet">
                     <router-link :to="{ params: { planetId: planet } }">{{ planet.toUpperCase() }}</router-link>
                 </li>
             </ul>
-
-            
         </nav>
     </header>
     <hr>
+    <dropdown-menu></dropdown-menu>
 </template>
 
 <script>
 import { mapGetters } from 'vuex';
+import DropdownMenu from './DropdownMenu.vue';
 export default {
-    data() {
-        return {
-            planetsList: ['mercury', 'venus', 'earth', 'mars', 'saturn', 'jupiter', 'uranus', 'neptune']
-        };
+    components: {
+        DropdownMenu
     },
     computed: {
-        ...mapGetters(['isSmallScreen', 'screenWidth'])
+        ...mapGetters(['isSmallScreen', 'planetsList', 'screenWidth'])
     }
 }
 </script>
@@ -112,11 +110,10 @@ export default {
         cursor: pointer;
         height: 17px;
         min-width: 24px;
-        width: 24px;
-        
+        width: 24px;  
     }
 
-    .line {
+    .menuBtnLine {
         height: 3px;
         background-color: #fff;
         margin: 2px 0;

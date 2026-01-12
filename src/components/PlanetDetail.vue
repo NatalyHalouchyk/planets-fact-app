@@ -38,7 +38,6 @@
 
 <script>
 import { mapGetters } from 'vuex';
-import data from '../assets/data.json';
 import BaseButton from './BaseButton.vue';
 import BaseCard from './BaseCard.vue';
 export default {
@@ -49,13 +48,12 @@ export default {
     props: ['planetId'],
     data() {
         return {
-            planetsData: null,
             selectedTab: 'overview',
             tabs: ['overview', 'structure', 'geology']
         };
     },
     computed: {
-        ...mapGetters(['isSmallScreen', 'screenWidth']),
+        ...mapGetters(['isSmallScreen', 'planetsData', 'screenWidth']),
         cssAttrs() {
             return {
                 '--max-width-small': this.planet['max_width_small_screen'],
@@ -70,9 +68,11 @@ export default {
         planetName() {
             return this.planet.name;
         },
+
         planetImageUrl() {
             return this.planet[this.selectedTab].image;
         },
+        
         surfaceImageUrl() {
             return this.planet[this.selectedTab].image_surface;
         }
@@ -82,9 +82,6 @@ export default {
             this.selectedTab = 'overview';
             this.focusSelectedTab();
         }
-    },
-    created() {
-        this.planetsData = data;
     },
     mounted() {
         this.focusSelectedTab();
@@ -208,6 +205,7 @@ img.surface-image {
     width: 163px;
     height: 199px;
 }
+
 
 @media screen and (max-width: 1199px){
     p {
