@@ -8,7 +8,7 @@
             <h1>{{ planetName }}</h1>
             <div class="text-description">
                 <p>{{ planet[selectedTab].content }}</p>
-                <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a> <img class="source-icon" src="../assets/icon-source.svg" alt=""></p>
+                <p class="link">Source: <a :href="planet[selectedTab].source" target="blank">Wikipedia</a><font-awesome-icon icon="fa-solid fa-square-arrow-up-right" size="lg"/></p>
             </div>
         </div> 
         <div class="tabs">
