@@ -1,9 +1,11 @@
 <template>
     <div id="menu">
         <ul>
-            <li v-for="planet in planetsList" :key="planet">
+            <li v-for="(planet, idx) in planetsList" :key="planet">
                 <dropdown-menu-item :planet="planet"></dropdown-menu-item>
+                <hr v-if="idx !== planetsList.length-1">
             </li>
+            
         </ul>
     </div>
 </template>
@@ -25,6 +27,7 @@ export default {
 
 <style scoped>
 #menu {
+    background-color: #070724;
     position: absolute;
     top: 6rem;
     left: 0;
@@ -33,7 +36,13 @@ export default {
     width: 100%;    
 }
 
+hr {
+    border-bottom: none;
+    border-top: 1px solid #979797;
+}
+
 ul {
     list-style: none;
+    padding: 0 5%;
 }
 </style>
