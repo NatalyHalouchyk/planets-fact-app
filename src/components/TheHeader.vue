@@ -4,10 +4,10 @@
             <h1>
                 <router-link to="/">THE PLANETS</router-link>
             </h1>
-            <div v-if="isSmallScreen" class="menuBtn">
+            <div v-if="isSmallScreen" class="menuBtn" @click="toggleDropdownMenu">
                 <div class="menuBtnLine" v-for="num in 3" :key="num"></div>
             </div>
-            <ul>
+            <ul v-else>
                 <li v-for="planet in planetsList" :key="planet">
                     <router-link :to="{ params: { planetId: planet } }">{{ planet.toUpperCase() }}</router-link>
                 </li>
@@ -15,7 +15,7 @@
         </nav>
     </header>
     <hr>
-    <dropdown-menu></dropdown-menu>
+    <dropdown-menu v-if="isSmallScreen && isDropdownMenuVisisble"></dropdown-menu>
 </template>
 
 <script>
@@ -25,8 +25,24 @@ export default {
     components: {
         DropdownMenu
     },
+    provide () {
+        return {
+            closeDropdownMenu: this.toggleDropdownMenu
+        };
+    },
+    data () {
+        return {
+            isDropdownMenuVisisble: false
+        };
+    },
     computed: {
         ...mapGetters(['isSmallScreen', 'planetsList', 'screenWidth'])
+    },
+
+    methods: {
+        toggleDropdownMenu() {
+            this.isDropdownMenuVisisble = !this.isDropdownMenuVisisble;
+        }
     }
 }
 </script>

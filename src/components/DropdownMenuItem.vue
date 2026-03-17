@@ -1,10 +1,8 @@
 <template>
     <div class="container">
-
         <div class="circle" :style="cssAttrs"></div>
         <div class="planet-name">{{ planet.toUpperCase() }}</div>
-        <router-link class="link" :to="{ params: { planetId: planet } }"><font-awesome-icon icon="fa-solid fa-angle-right" /></router-link>
-
+        <router-link class="link" :to="{ params: { planetId: planet } }" @click="closeDropdownMenu"><font-awesome-icon icon="fa-solid fa-angle-right" /></router-link>
     </div>
 </template>
 
@@ -12,6 +10,7 @@
 import { mapGetters } from 'vuex'
 export default {
     props: ['planet'],
+    inject: ['closeDropdownMenu'],
     computed: {
         ...mapGetters(['planetsData']),
 

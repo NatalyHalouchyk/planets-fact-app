@@ -20,8 +20,7 @@ export default {
     },
     computed: {
         ...mapGetters(['planetsList'])
-    }
-    
+    }    
 }
 </script>
 
