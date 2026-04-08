@@ -35,7 +35,7 @@ a.link {
 
 .container {
     display: flex;
-    height: 100%;
+    height: 65px;
     padding: 25px;
 }
 

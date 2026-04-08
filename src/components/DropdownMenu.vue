@@ -31,7 +31,7 @@ export default {
     top: 6rem;
     left: 0;
     z-index: 1;
-    height: 100%;
+    height: 92%;
     width: 100%;    
 }
 
