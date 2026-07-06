@@ -4,13 +4,16 @@ const store = createStore({
     state() {
         return {
             planetsData: {},
-            planetsList: ['mercury', 'venus', 'earth', 'mars', 'saturn', 'jupiter', 'uranus', 'neptune'],
+            planetsList: [],
             screenInnerWidth: null
         };        
     },
     mutations: {
         setPlanetsData(state, data) {
             state.planetsData = data;
+            for (let planet in data) {
+                state.planetsList.push(planet);
+            }
         },
 
         setScreenWidth(state, newWidth) {

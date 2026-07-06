@@ -38,8 +38,7 @@
       }
     ],
     "color": "#419EBB",
-    "max_width_small_screen": "111px",
-    "max_width_medium_screen": "184px"
+    "scale": "0.44"
   },
   "venus": {
     "name": "VENUS",
@@ -80,8 +79,7 @@
       }
     ],
     "color": "#EDA249",
-    "max_width_small_screen": "154px",
-    "max_width_medium_screen": "253px"
+    "scale": "0.6"
   },
   "earth": {
     "name": "EARTH",
@@ -122,8 +120,7 @@
       }
     ],
     "color": "#6F2ED6",
-    "max_width_small_screen": "173px",
-    "max_width_medium_screen": "285px"
+    "scale": "0.68"
   },
   "mars": {
     "name": "MARS",
@@ -164,8 +161,7 @@
       }
     ],
     "color": "#D14C32",
-    "max_width_small_screen": "129px",
-    "max_width_medium_screen": "213px"
+    "scale": "0.5"
   },
   "jupiter": {
     "name": "JUPITER",
@@ -206,8 +202,7 @@
       }
     ],
     "color": "#D83A34",
-    "max_width_small_screen": "224px",
-    "max_width_medium_screen": "369px"
+    "scale": "0.87"
   },
   "saturn": { 
     "name": "SATURN",
@@ -248,8 +243,7 @@
       }
     ],
     "color": "#CD5120",
-    "max_width_small_screen": "256px",
-    "max_width_medium_screen": "422px"
+    "scale": "1"
   },
   "uranus": {
     "name": "URANUS",
@@ -290,8 +284,7 @@
       }
     ],
     "color": "#1EC2A4",
-    "max_width_small_screen": "176px",
-    "max_width_medium_screen": "290px"
+    "scale": "0.69"
   },
   "neptune": {
     "name": "NEPTUNE",
@@ -332,7 +325,6 @@
       }
     ],
     "color": "#2D68F0",
-    "max_width_small_screen": "173px",
-    "max_width_medium_screen": "285px"
+    "scale": "0.68"
   }
 }

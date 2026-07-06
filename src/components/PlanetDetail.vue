@@ -56,8 +56,7 @@ export default {
         ...mapGetters(['isSmallScreen', 'planetsData', 'screenWidth']),
         cssAttrs() {
             return {
-                '--max-width-small': this.planet['max_width_small_screen'],
-                '--max-width-medium': this.planet['max_width_medium_screen']
+                '--scale': this.planet['scale']
             };
         },
 
@@ -150,6 +149,7 @@ hr {
 }
 
 .images {
+    padding: 30px 0;
     grid-area: img;
     place-self: center center;
 }
@@ -194,6 +194,8 @@ img.source-icon {
 div.images,
 img.planet-image {
     position: relative;
+    height: auto;
+    width: calc(clamp(256px, 35vw, 668px) * var(--scale));
 }
 
 img.surface-image {
@@ -202,8 +204,8 @@ img.surface-image {
     left: 0;
     right: 0;
     margin: auto;
-    width: 163px;
-    height: 199px;
+    width: clamp(64px, 12vw, 163px);
+    aspect-ratio: 163 / 199;
 }
 
 
@@ -242,10 +244,6 @@ img.surface-image {
         height: 100%;
     }
 
-    img.planet-image {
-        max-width: var(--max-width-small);
-    }
-
     .description {
         text-align: center;
         place-self: center center;
@@ -271,10 +269,6 @@ img.surface-image {
 
     h1 {
         font-size: 48px;
-    }
-
-    img.planet-image {
-        max-width: var(--max-width-medium);
     }
 
     .description {
